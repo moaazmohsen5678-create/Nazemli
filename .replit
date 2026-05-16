@@ -1,0 +1,43 @@
+modules = ["nodejs-24", "postgresql-16"]
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[[ports]]
+localPort = 8080
+externalPort = 8080
+
+[[ports]]
+localPort = 8081
+externalPort = 80
+
+[[ports]]
+localPort = 21160
+externalPort = 3000
+
+[nix]
+channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+VAPID_PUBLIC_KEY = "BG8Al2129G7oqcvSO1IGIOL5CXJi0B7MX9pNEjQH4BDBGLJzTZgC4Ers49qASrFD1KnuuzSAXCpMamFnd0oGfgQ"
+VAPID_PRIVATE_KEY = "N-hkVu8r6PSozOl86kSlQlQPr5I8nQ46FqJL2Iv1KLM"
+VAPID_EMAIL = "mailto:admin@nazimli.app"
+VITE_VAPID_PUBLIC_KEY = "BG8Al2129G7oqcvSO1IGIOL5CXJi0B7MX9pNEjQH4BDBGLJzTZgC4Ers49qASrFD1KnuuzSAXCpMamFnd0oGfgQ"
